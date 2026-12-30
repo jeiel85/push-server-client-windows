@@ -1,4 +1,4 @@
-# 🔌 Push Server & Client
+# Push Server & Client — WebSocket 실시간 푸시 예제
 
 > WebSocket 기반 실시간 푸시 알림 시스템 - 서버와 Windows Forms 클라이언트 샘플 프로젝트
 
@@ -9,6 +9,8 @@
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
 ---
+
+**[소개 페이지](https://jeiel85.github.io/push-server-client-windows/)** · [내려받기](https://github.com/jeiel85/push-server-client-windows/releases/latest)
 
 ## 📖 목차
 

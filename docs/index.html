@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Push Server & Client · WebSocket으로 실시간 알림을 주고받는 .NET 서버와 Windows 클라이언트 예제</title>
+<meta name="description" content="WebSocket으로 실시간 알림을 주고받는 .NET 서버와 Windows 클라이언트 예제">
+<link rel="canonical" href="https://jeiel85.github.io/push-server-client-windows/">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Push Server & Client">
+<meta property="og:description" content="WebSocket으로 실시간 알림을 주고받는 .NET 서버와 Windows 클라이언트 예제">
+<meta property="og:url" content="https://jeiel85.github.io/push-server-client-windows/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfdcff">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--key:#cfdcff;--on:#13255e;--bg:#f5f7fd;--ink:#182142;--card:#ffffff;--acc:#1f3b8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+header,section,footer{padding:clamp(40px,6vw,84px) max(6vw,20px)}
+header>div,section>div,footer>div{max-width:1120px;margin:auto}
+header{background:var(--key);color:var(--on)}
+h1{font-size:clamp(38px,6.6vw,76px)}
+.en{margin:12px 0 20px;font-size:19px;font-weight:600}
+.lead{font-size:clamp(17px,1.7vw,20px);max-width:33em;margin:0 0 28px}
+.cap{font-size:14px;margin:10px 0 0}
+nav a{display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border:2px solid var(--on);border-radius:10px;color:var(--on);text-decoration:none;font-weight:700}
+nav .go{background:var(--on);color:#cfdcff}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img,svg{display:block;max-width:100%;height:auto}
+
+header>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}.v img{margin:auto;width:min(100%,360px);border-radius:24px}.v .cap{text-align:center}
+
+h2{font-size:clamp(27px,3.4vw,40px);margin-bottom:26px}
+.shot{padding-bottom:0}.shot>div{overflow-x:auto}.shot img{width:100%;min-width:820px;border-radius:14px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}figcaption{margin-top:10px}
+.qr{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}.qr img{width:100%;background:#fff;image-rendering:pixelated}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+li{background:var(--card);border-radius:14px;padding:22px 24px}li p{margin:0}h3{margin:0 0 6px;font-size:19px;color:var(--acc)}
+.note{margin:26px 0 0;font-size:15.5px;max-width:46em}.note a{color:inherit}
+footer{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}footer a{color:inherit}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 30px}dt{font-size:14px;opacity:.8}dd{margin:2px 0 0;font-weight:700}
+footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:760px){header>div,.gal,.qr,ul{grid-template-columns:minmax(0,1fr)!important}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div><div class="t"><h1>Push Server & Client</h1><p class="en">WebSocket 실시간 푸시 예제</p><p class="lead">서버 하나가 연결된 여러 Windows 클라이언트에 알림을 바로 보냅니다. 배달, 포스 연동, 채팅 같은 기능의 출발점으로 쓰는 예제입니다.</p><nav><a class="go" href="https://github.com/jeiel85/push-server-client-windows/releases/latest">내려받기</a><a class="" href="https://github.com/jeiel85/push-server-client-windows">GitHub에서 소스 보기</a></nav></div><div class="v"><svg viewBox="0 0 520 380" role="img" aria-label="서버 하나가 여러 클라이언트에 알림을 보내는 그림"><g fill="none" stroke="#1f3b8f" stroke-width="5"><path d="M260 128v44M260 172H110v52M260 172v52M260 172h150v52"/></g><rect x="170" y="36" width="180" height="92" rx="14" fill="#1f3b8f"/><path d="M196 66h84M196 92h54" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="322" cy="66" r="8" fill="#7ef0b2"/><circle cx="322" cy="92" r="8" fill="#7ef0b2"/><g fill="#fff" stroke="#1f3b8f" stroke-width="5"><rect x="50" y="226" width="120" height="84" rx="10"/><rect x="200" y="226" width="120" height="84" rx="10"/><rect x="350" y="226" width="120" height="84" rx="10"/></g><g stroke="#1f3b8f" stroke-width="7" stroke-linecap="round"><path d="M72 254h60M72 278h36M222 254h60M222 278h36M372 254h60M372 278h36"/></g></svg></div></div></header>
+<main>
+<section><div><h2>들어 있는 것</h2><ul><li><h3>양방향 통신</h3><p>WebSocket으로 메시지를 주고받고, 명령을 처리기로 나눠 새 명령을 더하기 쉽습니다.</p></li><li><h3>연결 관리</h3><p>사용자와 기기별로 세션을 관리하고, 클라이언트마다 요청 수를 제한합니다.</p></li><li><h3>시험용 클라이언트</h3><p>Windows Forms 창에서 접속하고 메시지를 보내 봅니다.</p></li><li><h3>운영 준비</h3><p>Docker와 Kubernetes 설정, Prometheus 지표, 상태 확인 주소가 있습니다.</p></li></ul></div></section>
+</main>
+<footer><div>
+<dl><div><dt>종류</dt><dd>서버·클라이언트 예제</dd></div><div><dt>서버</dt><dd>.NET 9, ASP.NET Core</dd></div><div><dt>클라이언트</dt><dd>Windows Forms</dd></div><div><dt>라이선스</dt><dd>MIT</dd></div></dl>
+<p><a href="https://github.com/jeiel85/push-server-client-windows">소스 저장소</a><a href="https://jeiel85.github.io/ko/">EL Studio의 다른 프로젝트</a></p>
+</div></footer>
+</body>
+</html>
